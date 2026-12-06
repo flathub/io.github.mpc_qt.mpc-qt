@@ -1,0 +1,36 @@
+From c7e22454e558acfe0cbe6583ff194fcd58061d5c Mon Sep 17 00:00:00 2001
+Message-ID: <c7e22454e558acfe0cbe6583ff194fcd58061d5c.1796548378.git.3265870+tbertels@users.noreply.github.com>
+From: Thomas Bertels <3265870+tbertels@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 10:09:18 +0100
+Subject: [PATCH] mpvwidget: Fix disabling subtitles with mpv 0.42
+
+Since mpv 0.42, the sid (subtitles track id) needs to be set to "no" to
+disable subtitles. When set to 0, mpv tries to load the tracks with
+higher ids and succeeds if any exist.
+
+4125ebe101a686038698e8a8f43de039f8dc4bac ("Set audio and video tracks to
+1 when nothing better can be guessed") is rendered unnecessary with mpv
+0.42 and later.
+
+Likely mpv commit:
+mpv-player/mpv@691a86bfb8d0976d2debf9fcc2b51bce2392fd8d
+---
+ src/mpvwidget.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/mpvwidget.cpp b/src/mpvwidget.cpp
+index 259f8925..1881f25a 100644
+--- a/src/mpvwidget.cpp
++++ b/src/mpvwidget.cpp
+@@ -634,7 +634,7 @@ void MpvObject::setAudioTrack(int64_t id)
+ 
+ void MpvObject::setSubtitleTrack(int64_t id)
+ {
+-    setMpvPropertyVariant("sid", qlonglong(id));
++    setMpvPropertyVariant("sid", id == 0 ? "no" : QString::number(qlonglong(id)));
+     emit subtitleTrackSet(id);
+ }
+ 
+-- 
+2.56.1
+

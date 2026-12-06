@@ -58,6 +58,7 @@ modules:
           - mpc-qt-Add-faq-translate-and-contribute-links-to-AppSt.patch
           - mpc-qt-data-Add-display-and-modify-controls-in-metainfo.patch
           - mpc-qt-helpers-Use-primary-screen-as-fallback-for-screenAt.patch
+          - mpc-qt-mpvwidget-Fix-disabling-subtitles-with-mpv-0.42.patch
     modules:
       - name: libmpv
         cleanup:
